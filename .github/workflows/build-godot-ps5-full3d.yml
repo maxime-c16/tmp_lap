@@ -200,7 +200,12 @@ jobs:
           # does NOT emit libmodule_freetype. The SCons module registration
           # defines MODULE_FREETYPE_ENABLED, not a separate .a file.
           text=[lib for lib in libs if 'libmodule_text_server_fb.' in lib]
-          assert text, 'TextServerFallback module MISSING'
+          adv=[lib for lib in libs if 'libmodule_text_server_adv.' in lib]
+          # Full engine default is the ICU advanced text server; the smoke
+          # build compiles the fallback one. Either is fine for fonts, as
+          # long as FreeType itself is present (checked next).
+          assert text or adv, 'No text server module (fb/adv): fonts will fail'
+          print('GODOT_PS5_M10C_TEXTSERVER', 'fb' if text else 'adv')
           native=[lib for lib in libs if '/freetype/libfreetype_builtin.' in lib]
           assert native, 'Native libfreetype_builtin MISSING: TTF will fail'
           print('GODOT_PS5_M10C_FREETYPE_ARCHIVES_FOUND',text,native)
