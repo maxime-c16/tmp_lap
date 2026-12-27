@@ -57,6 +57,16 @@ case "${GODOT_MODULE_SET:-smoke}" in
                   disable_advanced_gui=yes)
     ;;
   full)
+    # Runtime-game build (Diverchamps). Embree is consumed only by
+    # modules/raycast, the editor lightmapper, and it broke the final PS5
+    # link; Jolt and OpenXR are optional and unused by the game, and denoise
+    # (OIDN) is an offline-rendering tool. GodotPhysics3D stays the default
+    # physics server. Everything else keeps upstream defaults: 3D, GLES3,
+    # audio, FreeType and the regular UI classes stay compiled in.
+    module_flags=(module_raycast_enabled=no
+                  disable_xr=yes
+                  module_jolt_physics_enabled=no
+                  module_denoise_enabled=no)
     ;;
   *)
     echo 'GODOT_MODULE_SET must be smoke or full' >&2
